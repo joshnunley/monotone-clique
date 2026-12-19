@@ -1,0 +1,3 @@
+Chunk projection: 12 vertices, 256 inputs, 175 accepted, all matched.
+Shared positions: 9 vertices, 64 inputs, 37 accepted, all matched.
+Rank cuts: 81 comparable pairs, 6 output drops. All cuts and costs passed.

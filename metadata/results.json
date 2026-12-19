@@ -1,0 +1,94 @@
+{
+  "title": "Monotone clique circuits, oracle wires and limited negations",
+  "author": "Joshua Nunley",
+  "version": "0.1.0",
+  "date": "2026-12-19",
+  "field": "Computational complexity",
+  "short_title": "Monotone clique circuits",
+  "summary": "A two-thirds exponent for half-clique over monotone real gates, a sharp quadratic cost for wires into arbitrary monotone Boolean gates, and a packing theorem for cliques as small as a growing multiple of log n.",
+  "keywords": [
+    "circuit-complexity",
+    "monotone-circuits",
+    "clique",
+    "lower-bounds",
+    "sunflowers",
+    "lean4",
+    "mathlib"
+  ],
+  "problem": "How much can precision, fan-in, arbitrary monotone Boolean gates and a limited number of negations reduce the circuit cost of clique?",
+  "scope": "n vertices, N = binom(n,2) graph inputs, K target size. Finite randomized circuits, worst-case error at most 1/3 and worst-case budgets. The general hypergraph theorem uses uniformity δ ≥ 2.",
+  "results": {
+    "real": {
+      "theorem": "MonotoneClique.wide_graph",
+      "statement": "With monotone real gates of fan-in ≤ t, floor(n/2)² < 2^148 L² max(L,t), L = 1 + floor(log₂ s) with log₂ 0 taken as 0."
+    },
+    "hypergraph": {
+      "theorem": "MonotoneClique.wide_clique",
+      "statement": "For δ-uniform K-clique, min(K,n-K)^δ < (2^68 δ^6)^δ L^δ max(L,t)."
+    },
+    "tradeoff": {
+      "theorem": "MonotoneClique.wide_uniform",
+      "statement": "Two separate tests on the threshold and the vertex surplus sharpen the symmetric estimate for small K."
+    },
+    "wires": {
+      "theorem": "MonotoneClique.mixed_graph",
+      "statement": "For half-clique, max(log₂ s,t) ≤ n^α, fixed α < 2/3, the total fan-in m of arbitrary monotone Boolean gates is Ω(n²)."
+    },
+    "adaptive": {
+      "theorem": "MonotoneClique.adaptive_graph",
+      "statement": "In the same exponent range with d adaptive threshold branches, n² = O_α(2^d (max(1+log₂(s+d), t)² + m)). Budgets apply on each path."
+    },
+    "inverters": {
+      "theorem": "MonotoneClique.inverter_graph",
+      "statement": "The same bound holds with d threshold inverters instead of d branches."
+    },
+    "compact": {
+      "theorem": "MonotoneClique.short_inverters",
+      "statement": "When K/log n → ∞ and K ≤ n/2, polynomial size and at most logarithmic ordinary fan-in with m=0 require log₂ N − 2 log₂ log₂ N − O(1) inverters."
+    },
+    "direct": {
+      "theorem": "MonotoneClique.Window.funded_direct",
+      "statement": "For the prescribed tests, B disjoint copies cost Bk² ≤ 6·2^8300 2^d (k²+m) under the finite gate, width and wire hypotheses."
+    },
+    "adaptiveLimit": {
+      "theorem": "MonotoneClique.clique_capacity",
+      "statement": "The maximum guaranteed depth of the specified adaptive test trees at price 2^61 k² is Θ(n²/k²) in the compact packing range with K ≤ n/2."
+    },
+    "literal": {
+      "theorem": "MonotoneClique.Test.projection_limit",
+      "statement": "A literal test embedding requires (δk)^δ R ≤ (4(n+δk))^δ."
+    },
+    "preprocessing": {
+      "theorem": "MonotoneClique.Test.graph_real_limit",
+      "statement": "For graphs with edge thresholds from one fan-in-k monotone real preprocessing circuit of size ≤ 2^(2k), k≥64 implies k³ ≤ 2(1+floor(log₂ k)) n²."
+    },
+    "expected": {
+      "theorem": "MonotoneClique.TestProcess.limit",
+      "statement": "For finite randomized test strategies with variable stopping times, the expected sum of charges up to k_i R_i per test is at most the number of initially unoccupied positions, under the prescribed negative sampling law."
+    }
+  },
+  "formalization": {
+    "files": [
+      "lean/Main.lean",
+      "lean/Enhanced.lean",
+      "lean/BranchBound.lean",
+      "lean/ShortClique.lean",
+      "lean/DirectSum.lean",
+      "lean/LiteralBound.lean",
+      "lean/RealLimits.lean",
+      "lean/Capacity.lean"
+    ],
+    "lean": "4.33.1",
+    "mathlib": "v4.33.1",
+    "modules": 46,
+    "axiom_reports": 811
+  },
+  "limitations": [
+    "All displayed asymptotics are paper deductions from explicit finite inequalities. Cutoffs in some theorems are extremely large.",
+    "The wire result counts all inputs of special Boolean gates after thresholding. The adaptive bound requires a worst-case path budget.",
+    "The matching capacity applies to the specified tests and literal substitutions. General circuit size remains open.",
+    "The polynomial-size Boolean negation bound for half-clique was already obtained by Sheshadri. No priority claim. Independent human verification is outstanding."
+  ],
+  "ai_disclosure": "AI_USE.md",
+  "repository": "https://github.com/joshnunley/monotone-clique"
+}

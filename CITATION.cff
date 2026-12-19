@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: Please cite the preprint and identify the version used. See AI_USE.md for contributions.
+type: software
+title: Monotone clique circuits, oracle wires and limited negations (proofs and reproducibility files)
+authors:
+- family-names: Nunley
+  given-names: Joshua
+version: 0.1.0
+date-released: '2026-12-19'
+repository-code: https://github.com/joshnunley/monotone-clique
+keywords:
+- circuit-complexity
+- monotone-circuits
+- clique
+- lower-bounds
+- sunflowers
+- lean4
+- mathlib
+preferred-citation:
+  type: unpublished
+  title: Monotone clique circuits, oracle wires and limited negations
+  authors:
+  - family-names: Nunley
+    given-names: Joshua
+  year: 2026
+  version: 0.1.0
+  notes: Research preprint with substantial AI assistance. See AI_USE.md.
+  url: https://github.com/joshnunley/monotone-clique/blob/v0.1.0/paper/paper.pdf
